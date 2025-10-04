@@ -1,8 +1,8 @@
 import pygame, sys, random, math, pickle
 from PIL import Image, ImageDraw
-from data.scripts.spawner import Spawner
-from data.scripts.sprites import Player
-from data.scripts.muda import (
+from level.spawner import Spawner
+from sprites.sprites import Player
+from utils.muda import (
     load_img, 
     load_sound, 
     sort,
@@ -20,8 +20,8 @@ from data.scripts.muda import (
     draw_hpbar,
     draw_text2
 )
-from data.scripts.defines import *
-from data.scripts.widgets import * 
+from config.defines import *
+from ui.widgets import * 
 from itertools import repeat
 
 # TITLE SCENE ==================================================================

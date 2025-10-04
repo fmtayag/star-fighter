@@ -1,7 +1,7 @@
 import pygame, random
 import pygame.math
-from data.scripts.sprites import *
-from data.scripts.muda import load_img, image_at, scale_rect
+from sprites.sprites import *
+from utils.muda import load_img, image_at, scale_rect
 
 Vec2 = pygame.math.Vector2
 

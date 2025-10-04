@@ -1,6 +1,6 @@
 import pygame
-from data.scripts.defines import * 
-from data.scripts.muda import (
+from config.defines import * 
+from utils.muda import (
     draw_text2,
     draw_text,
     slice_list,

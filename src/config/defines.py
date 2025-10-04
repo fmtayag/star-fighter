@@ -1,4 +1,4 @@
-import pygame, pygame.math, os
+import pygame, pygame.math, os, sys
 
 Vec2 = pygame.math.Vector2
 
@@ -15,15 +15,16 @@ SFX_RANGE = (0,100)
 MUSIC_RANGE = (0,100)
 
 # DIRECTORIES ==================================================================
-GAME_DIR = os.path.dirname("..") # This works apparently...what the fuck?
-DATA_DIR = os.path.join(GAME_DIR, "data")
-FONT_DIR = os.path.join(DATA_DIR, "font")
-IMG_DIR = os.path.join(DATA_DIR, "img")
-SCRIPTS_DIR = os.path.join(DATA_DIR, "scripts")
-SFX_DIR = os.path.join(DATA_DIR, "sfx")
+ROOT_DIR = os.path.dirname(os.path.abspath(sys.argv[0])) # This is main.py, the entry-point
+DATA_DIR = os.path.join(ROOT_DIR, "data")
+ASSETS_DIR = os.path.join(ROOT_DIR, "assets")
+FONT_DIR = os.path.join(ASSETS_DIR, "font")
+IMG_DIR = os.path.join(ASSETS_DIR, "img")
+SFX_DIR = os.path.join(ASSETS_DIR, "sfx")
+
 GAME_FONT = os.path.join(FONT_DIR, "04B_03__.TTF")
-USERDAT_FILE = os.path.join(SCRIPTS_DIR, "_userdat.dat")
-SCORES_FILE = os.path.join(SCRIPTS_DIR, "_scores.dat")
+USERDAT_FILE = os.path.join(DATA_DIR, "userdat.json")
+SCORES_FILE = os.path.join(DATA_DIR, "scores.json")
 
 # LOOP DEFINES =================================================================
 FPS = 60

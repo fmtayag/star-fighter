@@ -1,22 +1,17 @@
 # Star Fighter
 # An arcade shoot 'em up (shmup) set in outer space.
-# Written in: Python, pygame 2.0.1
-# Author: zyenapz
-#   > Email: zyenapz@gmail.com
-#   > Website: zyenapz.github.io
-#   > GitHub: github.com/zyenapz
-#   > Twitter: @zyenapz
+# Written in: Python 3.13, pygame-ce 2.5.5
+# Author: Francis Michael Tayag
+#   > Email: franztayag@gmail.com
+#   > GitHub: github.com/fmtayag
 
-import pygame, os, random, math, time, pickle
+import pygame, os, time, pickle
 from pygame.locals import *
-from pygame._sdl2.video import Window
-from data.scripts.scenes import *
-from data.scripts.defines import FPS, WIN_RES, TITLE
-from data.scripts.muda import (
+from utils.player_prefs import PlayerPrefs
+from level.scenes import *
+from config.defines import FPS, WIN_RES, TITLE
+from utils.muda import (
     load_img, 
-    load_sound, 
-    read_savedata,
-    write_savedata,
     SceneManager
 )
 os.environ["SDL_VIDEO_CENTERED"] = "1"
@@ -24,46 +19,15 @@ os.environ["SDL_VIDEO_CENTERED"] = "1"
 pygame.init()
 pygame.mixer.init()
 
-# Player Preferences class =====================================================
-class PlayerPrefs:
-    def __init__(self):
-        self.is_fullscreen = False
-        self.is_frameless = False
-        self.music_vol = 0.40
-        self.sfx_vol = 0.30
-        self.game_difficulty = 0
-        self.hp_pref = 0
-        self.can_pause = False
-
-        # Controls
-        self.key_up = pygame.K_UP
-        self.key_down = pygame.K_DOWN
-        self.key_left = pygame.K_LEFT
-        self.key_right = pygame.K_RIGHT 
-        self.key_fire = pygame.K_z
-        self.key_back = pygame.K_x
-
-        self.score = 0
-        self.title_selected = 0
-        self.options_scene_selected = 0
-
 # Game loop ====================================================================
 
 def main():
     # Load / create PlayerPrefs object
-    P_Prefs = None
-    try:
-        with open(USERDAT_FILE, 'rb') as f:
-            P_Prefs = pickle.load(f)
-
-            # Reset these variables
-            P_Prefs.title_selected = 0
-            P_Prefs.options_scene_selected = 0
-    except:
-        P_Prefs = PlayerPrefs()
+    PlayerPrefs()._load_data()
+    P_Prefs = PlayerPrefs()
 
     # Play music
-    pygame.mixer.music.load("data/sfx/ost_fighter.ogg")
+    pygame.mixer.music.load("src/assets/sfx/ost_fighter.ogg")
     pygame.mixer.music.play(-1)
     pygame.mixer.music.set_volume(P_Prefs.music_vol)
     
@@ -99,6 +63,8 @@ def main():
     prev_time = time.time()
     dt = 0
 
+    PlayerPrefs().save_data()
+    # pygame.quit() # TODO: Temporary, don't open the window
     while running:
         # Fill window
         window.fill("BLACK")
@@ -116,11 +82,7 @@ def main():
         if pygame.event.get(QUIT) or \
            (type(manager.scene) == TitleScene and manager.scene.exit): # This is a dumb hack but it will work for now.
             # Save player preferences
-            try:
-                with open(USERDAT_FILE, 'wb') as f:
-                    pickle.dump(P_Prefs, f)
-            except:
-                print("ERROR: Failed to save.")
+            PlayerPrefs().save_data()
             
             # Exit loop and function
             running = False

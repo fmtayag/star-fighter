@@ -2,8 +2,8 @@ import pygame
 import math
 import random
 import pygame.math
-from data.scripts.defines import *
-from data.scripts.muda import (
+from config.defines import *
+from utils.muda import (
     SpriteState,
     SpriteStateManager,
     load_sound

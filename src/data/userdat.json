@@ -1,0 +1,18 @@
+{
+    "is_fullscreen": false,
+    "is_frameless": false,
+    "music_vol": 0.4,
+    "sfx_vol": 0.3,
+    "game_difficulty": 0,
+    "hp_pref": 0,
+    "can_pause": false,
+    "key_up": 1073741906,
+    "key_down": 1073741905,
+    "key_left": 1073741904,
+    "key_right": 1073741903,
+    "key_fire": 122,
+    "key_back": 120,
+    "score": 0,
+    "title_selected": 0,
+    "options_scene_selected": 0
+}
